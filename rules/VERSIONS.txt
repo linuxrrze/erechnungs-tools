@@ -1,0 +1,6 @@
+ConnectingEurope/eInvoicing-EN16931: b5c0b20 (2026-12-28)
+itplr-kosit/xrechnung-schematron: v2.6.0
+itplr-kosit/validator-configuration-xrechnung: v2026-08-31
+OpenPEPPOL/peppol-bis-invoice-3: 35f81df (2026-12-02)
+akretion/factur-x: 78e2d77 (2026-12-28)
+ZUGFeRD/mustangproject: f4732d2 (2026-12-27)

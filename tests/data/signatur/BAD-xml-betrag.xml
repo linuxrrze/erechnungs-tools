@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ubl:Invoice xmlns:ubl="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+    <ext:UBLExtensions xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2"><ext:UBLExtension><ext:ExtensionContent><ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#" Id="SignXMLSignature1E527F4E"><ds:SignedInfo xmlns:xades="http://uri.etsi.org/01903/v1.3.2#"><ds:CanonicalizationMethod Algorithm="http://www.w3.org/2006/12/xml-c14n11"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/><ds:Reference URI="" Id="SignXMLReference39C71AA8"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><ds:Transform Algorithm="http://www.w3.org/2006/12/xml-c14n11"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>dM/G6ubUACTAMQBM2xEbdFQbvKqYukiRjggnG+qDtIM=</ds:DigestValue></ds:Reference><ds:Reference URI="#SignXMLSignature1E527F4E-SignedProperties861FCD62" Type="http://uri.etsi.org/01903#SignedProperties"><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>8XBCs8ksE9nCeEZF3xteGMbvMl4CLq6FYeD+/jTUktM=</ds:DigestValue></ds:Reference><ds:Reference URI="#SignXMLCertificateAADA0866" Id="SignXMLReference09379C81"><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>dk4WzhYOPxpgom17P+pKHTwiS6dlXTxl5D1Yf2bF9qI=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>C/UDvTAzGs9KFXZcVJmTygjHbGgz6sbjDZMo/dGL2M+VRQZYB+1Zj4xzuLY9F9Ndu8Qsx0zIaKzK9EF4gNdTx0cvXKqeiR+y2ewcz8xpcNnY8k6yPo21cuXsfiraV2hIv+kSXRMXH1CxuZdtnH8O7lE3fQzcIKbc+6dNJBT1BwviHT8UPGfeAJHEv7BM9C38Za7rorXhEVC/2MNpC0bRn5QLWvBtgtfTYpGC+7Hvz/GPw5DAZBaN3EhRYXOFvhnMGPAPj5lghF/xBFYFMtXwdnp9oGBRYlgRNPYzqtZ4CjJ2WMr70Xyo1VM5A6OCY20rNVTjhTnQwDna0515XVI1/g==</ds:SignatureValue><ds:KeyInfo Id="SignXMLCertificateAADA0866"><ds:X509Data><ds:X509Certificate>MIIDCDCCAfCgAwIBAgIUHfBRqkWx4WxfXnbIK86yotKWgagwDQYJKoZIhvcNAQEL
+BQAwKDEQMA4GA1UEAwwHVGVzdC1DQTEUMBIGA1UECgwLTXVzdGVyIEdtYkgwHhcN
+MjQwMTAxMDAwMDAwWhcNMzQwMTAxMDAwMDAwWjAyMRowGAYDVQQDDBFTaWduYXR1
+ci1UZXN0IHJzYTEUMBIGA1UECgwLTXVzdGVyIEdtYkgwggEiMA0GCSqGSIb3DQEB
+AQUAA4IBDwAwggEKAoIBAQCov8eJTp7AW2bNsiVSuriAfUTogh48FQulIiikz/I5
+6s8L9Fdh96Kf9gMyQzdOx5IXvYU2m2GBAWxhpQtwOP1zNZ1UCYUIEZqo4n3KVEzX
+XTNSCHsdZQ69hgIfz5626Ub4ICfDWE/eFkaaoYCz648R7mLW6ewa2SfHF6bZAKz1
+rRIdUY2VRis5P3y5lMj58bEAveMbfea4epTN0C3CXNTWLbddj+Olrw9eRtIde/Jd
+YTt8USaKktzqDexZEWI3l2lzaxdyc9GA27XuWeYBrn49uJZ4oNO8oZ3HsZuSjWRt
+FAIZeGrf43zsV6YEvERPmqgW+rfVNixEJ0ngex29qHOvAgMBAAGjIDAeMAwGA1Ud
+EwEB/wQCMAAwDgYDVR0PAQH/BAQDAgbAMA0GCSqGSIb3DQEBCwUAA4IBAQCkQ/tI
+jR4ibMTTJYozPjQ8fdWFJpH4StLFrxb4Zfe0yyqlgobTE5qd2Cxu8AYUtCPoT1Ed
+kXOc5QufHJKxnw/dzHk4otSqPl6jHAMEuG1zx7EeI5S1+Z99VYXZlbtf1CcvJ4xH
+h68HfWXO+4D9IRNI2mEIG1ocE9ihw7uQyTkTFwmc8+dVPhbJWbhLEd3V9gwj/IqN
+C9rNLQVm8N+yGXhDgPIjc9xXKEyj0F/FrbtoEjGZgEf50svGW/YZGDSsJZDnsLEs
+oKoZOHCEi4YEK8MV5wzxgB4nSUXA6W/D+lAu/0PLAiPQxwCXiioqh7xFoLCtHK59
+WLmVbKAbJNlRxw5S
+</ds:X509Certificate></ds:X509Data></ds:KeyInfo><ds:Object xmlns:xades="http://uri.etsi.org/01903/v1.3.2#"><xades:QualifyingProperties Target="#SignXMLSignature1E527F4E"><xades:SignedProperties Id="SignXMLSignature1E527F4E-SignedProperties861FCD62"><xades:SignedSignatureProperties><xades:SigningTime>2026-12-29T08:39:07+00:00</xades:SigningTime><xades:SigningCertificateV2><xades:Cert><xades:CertDigest><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>tTV5LFnXtXRRLCikBVK3jLHs91o6IXDGxjl3wbIOJQw=</ds:DigestValue></xades:CertDigest></xades:Cert></xades:SigningCertificateV2></xades:SignedSignatureProperties><xades:SignedDataObjectProperties><xades:DataObjectFormat ObjectReference="#SignXMLReference39C71AA8"><xades:MimeType>text/xml</xades:MimeType></xades:DataObjectFormat><xades:DataObjectFormat ObjectReference="#SignXMLReference09379C81"><xades:MimeType>application/xml</xades:MimeType></xades:DataObjectFormat></xades:SignedDataObjectProperties></xades:SignedProperties></xades:QualifyingProperties></ds:Object></ds:Signature></ext:ExtensionContent></ext:UBLExtension></ext:UBLExtensions><cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</cbc:CustomizationID>
+    <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
+    <cbc:ID>123456XX</cbc:ID>
+    <cbc:IssueDate>2016-04-04</cbc:IssueDate>
+    <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+    <cbc:Note>#ADU#Es gelten unsere Allgem. Geschäftsbedingungen, die Sie unter […] finden.</cbc:Note>
+    <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+    <cbc:BuyerReference>04011000-12345-03</cbc:BuyerReference>
+    <cac:AccountingSupplierParty>
+        <cac:Party>
+            <cbc:EndpointID schemeID="EM">seller@email.de</cbc:EndpointID>
+            <cac:PartyName>
+                <cbc:Name>[Seller trading name]</cbc:Name>
+            </cac:PartyName>
+            <cac:PostalAddress>
+                <cbc:StreetName>[Seller address line 1]</cbc:StreetName>
+                <cbc:CityName>[Seller city]</cbc:CityName>
+                <cbc:PostalZone>12345</cbc:PostalZone>
+                <cac:Country>
+                    <cbc:IdentificationCode>DE</cbc:IdentificationCode>
+                </cac:Country>
+            </cac:PostalAddress>
+            <cac:PartyTaxScheme>
+                <cbc:CompanyID>DE 123456789</cbc:CompanyID>
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:PartyTaxScheme>
+            <cac:PartyLegalEntity>
+                <cbc:RegistrationName>[Seller name]</cbc:RegistrationName>
+                <cbc:CompanyID>[HRA-Eintrag]</cbc:CompanyID>
+                <cbc:CompanyLegalForm>123/456/7890, HRA-Eintrag in […]</cbc:CompanyLegalForm>
+            </cac:PartyLegalEntity>
+            <cac:Contact>
+                <cbc:Name>nicht vorhanden</cbc:Name>
+                <cbc:Telephone>+49 1234-5678</cbc:Telephone>
+                <cbc:ElectronicMail>seller@email.de</cbc:ElectronicMail>
+            </cac:Contact>
+        </cac:Party>
+    </cac:AccountingSupplierParty>
+    <cac:AccountingCustomerParty>
+        <cac:Party>
+            <cbc:EndpointID schemeID="EM">buyer@info.de</cbc:EndpointID>
+            <cac:PartyIdentification>
+                <cbc:ID>[Buyer identifier]</cbc:ID>
+            </cac:PartyIdentification>
+            <cac:PostalAddress>
+                <cbc:StreetName>[Buyer address line 1]</cbc:StreetName>
+                <cbc:CityName>[Buyer city]</cbc:CityName>
+                <cbc:PostalZone>12345</cbc:PostalZone>
+                <cac:Country>
+                    <cbc:IdentificationCode>DE</cbc:IdentificationCode>
+                </cac:Country>
+            </cac:PostalAddress>
+            <cac:PartyLegalEntity>
+                <cbc:RegistrationName>[Buyer name]</cbc:RegistrationName>
+            </cac:PartyLegalEntity>
+        </cac:Party>
+    </cac:AccountingCustomerParty>
+    <cac:PaymentMeans>
+        <cbc:PaymentMeansCode>58</cbc:PaymentMeansCode>
+        <cac:PayeeFinancialAccount>
+            <!-- dies ist eine nicht existerende aber valide IBAN als test dummy -->
+            <cbc:ID>DE79000000001234567890</cbc:ID>
+        </cac:PayeeFinancialAccount>
+    </cac:PaymentMeans>
+    <cac:PaymentTerms>
+        <cbc:Note>Zahlbar sofort ohne Abzug.</cbc:Note>
+    </cac:PaymentTerms>
+    <cac:TaxTotal>
+        <cbc:TaxAmount currencyID="EUR">22.04</cbc:TaxAmount>
+        <cac:TaxSubtotal>
+            <cbc:TaxableAmount currencyID="EUR">314.86</cbc:TaxableAmount>
+            <cbc:TaxAmount currencyID="EUR">22.04</cbc:TaxAmount>
+            <cac:TaxCategory>
+                <cbc:ID>S</cbc:ID>
+                <cbc:Percent>7</cbc:Percent>
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:TaxCategory>
+        </cac:TaxSubtotal>
+    </cac:TaxTotal>
+    <cac:LegalMonetaryTotal>
+        <cbc:LineExtensionAmount currencyID="EUR">314.86</cbc:LineExtensionAmount>
+        <cbc:TaxExclusiveAmount currencyID="EUR">314.86</cbc:TaxExclusiveAmount>
+        <cbc:TaxInclusiveAmount currencyID="EUR">336.9</cbc:TaxInclusiveAmount>
+        <cbc:PayableAmount currencyID="EUR">9336.9</cbc:PayableAmount>
+    </cac:LegalMonetaryTotal>
+    <cac:InvoiceLine>
+        <cbc:ID>Zeitschrift [...]</cbc:ID>
+        <cbc:Note>Die letzte Lieferung im Rahmen des abgerechneten Abonnements erfolgt in 12/2016 Lieferung erfolgt / erfolgte direkt vom Verlag</cbc:Note>
+        <cbc:InvoicedQuantity unitCode="XPP">1</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="EUR">288.79</cbc:LineExtensionAmount>
+        <cac:InvoicePeriod>
+            <cbc:StartDate>2016-01-01</cbc:StartDate>
+            <cbc:EndDate>2016-12-31</cbc:EndDate>
+        </cac:InvoicePeriod>
+        <cac:OrderLineReference>
+            <cbc:LineID>6171175.1</cbc:LineID>
+        </cac:OrderLineReference>
+        <cac:Item>
+            <cbc:Description>Zeitschrift Inland</cbc:Description>
+            <cbc:Name>Zeitschrift [...]</cbc:Name>
+            <cac:SellersItemIdentification>
+                <cbc:ID>246</cbc:ID>
+            </cac:SellersItemIdentification>
+            <cac:CommodityClassification>
+                <cbc:ItemClassificationCode listID="IB">0721-880X</cbc:ItemClassificationCode>
+            </cac:CommodityClassification>
+            <cac:ClassifiedTaxCategory>
+                <cbc:ID>S</cbc:ID>
+                <cbc:Percent>7</cbc:Percent>
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:ClassifiedTaxCategory>
+        </cac:Item>
+        <cac:Price>
+            <cbc:PriceAmount currencyID="EUR">288.79</cbc:PriceAmount>
+        </cac:Price>
+    </cac:InvoiceLine>
+    <cac:InvoiceLine>
+        <cbc:ID>Porto + Versandkosten</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="XPP">1</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="EUR">26.07</cbc:LineExtensionAmount>
+        <cac:Item>
+            <cbc:Name>Porto + Versandkosten</cbc:Name>
+            <cac:ClassifiedTaxCategory>
+                <cbc:ID>S</cbc:ID>
+                <cbc:Percent>7</cbc:Percent>
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:ClassifiedTaxCategory>
+        </cac:Item>
+        <cac:Price>
+            <cbc:PriceAmount currencyID="EUR">26.07</cbc:PriceAmount>
+        </cac:Price>
+    </cac:InvoiceLine>
+</ubl:Invoice>

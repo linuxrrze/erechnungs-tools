@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>E-Rechnungen prüfen</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<aside>
+  <header>
+    <h1>E-Rechnungen</h1>
+    <button id="open" class="primary">Dateien öffnen</button>
+    <input id="files" type="file" multiple hidden accept=".xml,.pdf,.p7s,.sig">
+  </header>
+  <ul id="list" aria-label="Geöffnete Rechnungen"></ul>
+  <footer>
+    <button id="quit" class="quiet">Programm beenden</button>
+  </footer>
+</aside>
+<main id="main"></main>
+<div id="drop" hidden><p>Rechnungen hier ablegen</p></div>
+<p id="live" role="status" class="sr"></p>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+# erechnung
+
+Zeigt, prüft und repariert E-Rechnungen, im Browser oder im Terminal. Ein einzelnes Programm, ohne Java. Die Rechnungen
+bleiben auf dem eigenen Rechner.
+
+| Format | Ansehen | Prüfen |
+|---|---|---|
+| XRechnung 3.0 (UBL und CII, auch Extension und CVD) | ja | Schema, EN 16931, XRechnung |
+| ZUGFeRD 2.x / Factur-X (PDF oder XML), alle Profile | ja | Schema, Regeln des Profils, PDF-Metadaten |
+| Peppol BIS Billing 3.0 | ja | Schema, EN 16931, Peppol |
+| andere Rechnungen nach EN 16931 | ja | Schema, EN 16931 |
+| ZUGFeRD 1.0 | ja | Schema, Regeln, Rechenprobe |
+
+![Oberfläche mit geöffneter Rechnung](docs/bilder/rechnung.png)
+
+**Inhalt:** [Installation](#installation) · [Schnellstart](#schnellstart) · [Oberfläche](#anleitung-oberfläche-im-browser) ·
+[Terminal](#anleitung-terminal) · [Häufige Fragen](#häufige-fragen) · [Wie geprüft wird](#wie-geprüft-wird) ·
+[Signaturen](#signaturen) · [Reparatur](#reparatur)
+
+## Installation
+
+Nötig ist ein aktuelles [Rust](https://rustup.rs). Im Verzeichnis dieses Projekts:
+
+```sh
+cargo install --path .
+```
+
+Danach steht der Befehl `erechnung` zur Verfügung. Ohne Installation geht es auch: `cargo build --release` legt das
+Programm unter `target/release/erechnung` ab.
+
+## Schnellstart
+
+Zum Ausprobieren liegen zwei erfundene Rechnungen bei, eine gültige und eine mit Fehlern:
+
+```sh
+erechnung gui                                              # Oberfläche öffnen und Dateien hineinziehen
+erechnung pruefen docs/beispiele/rechnung-fehlerhaft.xml   # oder direkt im Terminal prüfen
+```
+
+## Anleitung: Oberfläche im Browser
+
+### 1. Starten und Rechnungen öffnen
+
+`erechnung gui` öffnet die Oberfläche im Browser. Geht kein Browser auf, die im Terminal angezeigte Adresse selbst öffnen.
+
+![Startseite](docs/bilder/start.png)
+
+Rechnungen als XML oder PDF in das Fenster ziehen oder „Dateien öffnen“ wählen, auch mehrere auf einmal. Links erscheint
+die Liste mit Verkäufer, Betrag und Prüfergebnis, rechts die ausgewählte Rechnung.
+
+### 2. Rechnung ansehen
+
+Der Reiter „Rechnung“ zeigt den Inhalt des XML lesbar an, wie im Bild ganz oben. Anhänge stehen am Ende. „Drucken“ und
+„Als HTML speichern“ geben die Ansicht weiter; die HTML-Datei enthält auch das Prüfergebnis.
+
+### 3. Prüfergebnis lesen
+
+![Reiter Prüfung mit Meldungen](docs/bilder/pruefung.png)
+
+| Meldung | Bedeutung |
+|---|---|
+| **Fehler** | Verstoß gegen eine Pflichtregel. Die Rechnung ist ungültig. |
+| **Warnung** | Sollte behoben werden, macht die Rechnung aber nicht ungültig. |
+| **Hinweis** | Zur Information. |
+
+Unter jeder Meldung steht die Stelle im XML. „Alle Prüfungen“ führt auch die bestandenen auf und lässt sich nach Status
+filtern und durchsuchen, etwa nach `BT-10`.
+
+### 4. Reparieren
+
+![Reiter Reparatur mit ergänzter Leitweg-ID](docs/bilder/reparatur.png)
+
+Der Reiter „Reparatur“ nennt, was sich ohne Kenntnis des Sachverhalts beheben lässt. Fehlt die Leitweg-ID oder eine
+elektronische Adresse, kann man sie eintragen und mit „Einsetzen und neu prüfen“ übernehmen. „Reparierte Kopie speichern“
+legt eine neue Datei an; das Original bleibt unverändert. Was die Reparatur nicht tut, steht unter [Reparatur](#reparatur).
+
+### 5. Signatur prüfen
+
+Signaturen im PDF oder XML werden ohne Zutun mitgeprüft. Eine nachträglich veränderte Rechnung fällt sofort auf:
+
+![Meldung über eine nach dem Signieren veränderte Rechnung](docs/bilder/signatur.png)
+
+Liegt die Signatur in einer eigenen Datei, im Reiter „Prüfung“ auf „Signaturdatei dazu prüfen“ klicken.
+
+### 6. Beenden
+
+„Programm beenden“ unten links oder Strg+C im Terminal. Nur den Tab zu schließen genügt nicht.
+
+Das Programm ist nur auf diesem Rechner erreichbar (127.0.0.1), verlangt den zufälligen Schlüssel aus der angezeigten
+Adresse und speichert nichts. Nach dem Neuladen der Seite ist die Liste deshalb leer.
+
+## Anleitung: Terminal
+
+### Ansehen
+
+```console
+$ erechnung zeigen docs/beispiele/rechnung.xml
+Rechnung RE-2026-0412
+
+Rechnungsdatum               01.12.2026
+Fällig am                    31.12.2026
+…
+```
+
+### Prüfen
+
+```console
+$ erechnung pruefen docs/beispiele/rechnung-fehlerhaft.xml
+Ungültig: 3 Fehler, 1 Warnung
+XRechnung 3.0, UBL 2.1 Invoice
+Geprüft: XML-Schema UBL 2.1 Invoice; EN 16931 (CEN, UBL): 982 Regeln; XRechnung (KoSIT): 77 Regeln
+
+Fehler XSD XML-Schema
+  „01.12.2026“ ist kein gültiges Datum (JJJJ-MM-TT)
+  bei /Invoice/cbc:IssueDate
+…
+```
+
+### Reparieren
+
+```console
+$ erechnung reparieren docs/beispiele/rechnung-fehlerhaft.xml --probe --setze BT-10=04011000-12345-34
+Vorher:  Ungültig: 3 Fehler, 1 Warnung
+Nachher: Gültig
+
+Änderungen:
+  - BT-10 nach Ihrer Vorgabe ergänzt: 04011000-12345-34
+  - IssueDate: Datum „01.12.2026“ → „2026-12-01“
+  - Leeres Element Description entfernt
+```
+
+Ohne `--probe` entsteht daneben `rechnung-fehlerhaft-repariert.xml`. Vorhandene Dateien werden nie überschrieben.
+
+### Alle Befehle
+
+```sh
+erechnung gui                              # Oberfläche im Browser; --port, --kein-browser
+erechnung zeigen rechnung.pdf              # lesbare Ansicht im Terminal
+erechnung pruefen *.xml *.pdf              # alle Meldungen; --kurz nur das Ergebnis
+erechnung pruefen --alle rechnung.xml      # jede einzelne Prüfung mit Status, auch bestandene
+erechnung pruefen r.xml --signatur r.p7s   # Signatur in eigener Datei mitprüfen
+erechnung reparieren rechnung.xml          # formale Fehler in einer Kopie beheben; --probe zeigt nur an
+erechnung html rechnung.xml --oeffnen      # HTML-Seite mit Prüfergebnis und Anhängen
+erechnung xml rechnung.pdf -o rechnung.xml # eingebettetes XML herausholen
+erechnung anhaenge rechnung.xml -o ordner  # Anhänge speichern
+erechnung regeln                           # Stand der eingebauten Regelwerke
+```
+
+`erechnung BEFEHL --help` erklärt alle Optionen. `zeigen` und `pruefen` liefern mit `--json` maschinenlesbare Ausgaben.
+
+Exit-Codes von `pruefen`: 0 = alle gültig, 1 = mindestens eine ungültig, 2 = Datei nicht prüfbar.
+
+## Häufige Fragen
+
+**„PDF ohne eingebettete Dateien: eine gewöhnliche PDF-Rechnung ist keine E-Rechnung“**
+Das PDF enthält kein XML und damit keine auswertbaren Rechnungsdaten. Prüfen lässt es sich nicht.
+
+**Warnungen zu Dateiname oder XMP-Metadaten im PDF**
+Das XML ist in Ordnung, nur die Verpackung im PDF weicht von ZUGFeRD/Factur-X ab. Bei Rechnungen innerhalb Deutschlands
+macht das die Rechnung nicht ungültig.
+
+**„Profil nicht erkannt“**
+Die Rechnung nennt keinen Standard, den das Programm kennt. Geprüft wird dann nur gegen die Kernnorm EN 16931.
+
+**Die Rechnung ist ungültig. Was tun?**
+Den Aussteller um eine berichtigte Rechnung bitten und ihm die Meldungen mitschicken. Eine reparierte Kopie hilft beim
+Einlesen, ersetzt aber keine Berichtigung.
+
+## Wie geprüft wird
+
+Das Programm führt die originalen Schematron-Regeln und XML-Schemas der Herausgeber aus (`rules/`),
+mit eigenem XPath-2.0- und XSD-Interpreter. Für XRechnung gelten die abweichenden Schweregrade aus der
+KoSIT-Prüfkonfiguration. Die Meldungstexte stammen aus den Regelwerken und sind deshalb teils englisch.
+
+Grenzen:
+
+- Es ersetzt nicht den amtlichen KoSIT-Validator, wenn ein förmlicher Prüfbericht verlangt ist.
+- Bei PDFs werden Einbettung und Metadaten geprüft, nicht die vollständige PDF/A-3-Konformität und nicht,
+  ob das sichtbare PDF dasselbe sagt wie das XML.
+- Verstöße der PDF-Hülle gegen ZUGFeRD/Factur-X (Dateiname, Metadaten, PDF/A) sind bei Rechnungen innerhalb
+  Deutschlands nur Warnungen, weil das XML die Rechnung ist (BR-FX-DE-03 der Spezifikation), sonst Fehler.
+- UBL-Erweiterungen werden nicht geprüft.
+- „Gültig“ heißt formal richtig, nicht sachlich richtig.
+- FatturaPA, ebInterface, EDIFACT und Order-X werden nicht unterstützt.
+
+## Signaturen
+
+`pruefen` prüft Signaturen in PDFs (PAdES, PKCS#7), im XML (XMLDSig, XAdES) und in eigenen Dateien (`--signatur`):
+ob der Inhalt seit dem Signieren unverändert ist, ob die Signatur die Rechnung ganz abdeckt und wen das Zertifikat
+nennt. Unterstützt werden RSA (PKCS#1, PSS) und ECDSA (NIST, Brainpool) mit SHA-1 und SHA-2.
+
+Eine XRechnung mit Signatur im XML ist nach den KoSIT-Regeln ungültig (leere Elemente sind verboten, eine
+XML-Signatur enthält aber immer welche). Für XRechnungen eignen sich daher nur Signaturen in eigener Datei oder am PDF.
+
+Nicht geprüft wird, ob der Aussteller vertrauenswürdig ist (EU-Vertrauensliste), ob das Zertifikat gesperrt wurde und
+ob Zeitstempel echt sind. Ein selbst ausgestelltes Zertifikat kann jeden beliebigen Namen tragen.
+
+## Reparatur
+
+`reparieren` schreibt eine Kopie und ändert nur, was eindeutig ist: Reihenfolge der Elemente, Kodierung, Schreibweise
+von Datum, Zahl, IBAN und Codes, leere Elemente, Kennzeichen für E-Mail-Adressen, den Vorgabewert für den
+Geschäftsprozess sowie Dateiname und Metadaten der PDF-Hülle. Jeder Schritt wird nur übernommen, wenn die Rechnung
+danach weniger Beanstandungen und keine neuen Fehler hat.
+
+Beträge werden nicht korrigiert und fehlende Angaben nicht erfunden. Leitweg-ID (BT-10) und elektronische Adressen
+(BT-34, BT-49) lassen sich vorgeben: `--setze BT-10=04011000-12345-34`. Signierte Rechnungen werden nicht verändert.
+Rechtlich berichtigen kann eine Rechnung nur, wer sie ausgestellt hat; aufzubewahren ist das Original.
+
+## Regelwerke aktualisieren
+
+```sh
+python3 tools/update-rules.py && cargo test
+```
+
+`cargo test` gleicht den Interpreter mit den Testsuiten von CEN, KoSIT und OpenPeppol ab.
+
+## Fremde Bestandteile
+
+| Inhalt | Herkunft | Lizenz |
+|---|---|---|
+| EN-16931-Regeln, Tests | ConnectingEurope/eInvoicing-EN16931 | EUPL 1.2 |
+| XRechnung-Regeln, Szenarien, Tests | KoSIT (itplr-kosit) | Apache 2.0 |
+| Peppol-Regeln, Tests | OpenPEPPOL/peppol-bis-invoice-3 | keine Lizenzdatei im Repository |
+| Factur-X-Regeln und -Schemas | FNFE-MPE/FeRD, über akretion/factur-x | siehe dort |
+| ZUGFeRD-1.0-Regeln und -Schema | FeRD, über ZUGFeRD/mustangproject | FeRD-Nutzungsrechte, siehe Dateikopf |
+| UBL-2.1-Schemas | OASIS | OASIS IPR Policy |
+| CII-Schemas | UN/CEFACT | siehe Dateikopf |
+| Signierte UBL-Beispiele | OASIS, UBL 2.1 | OASIS IPR Policy |
+| Beispiel-PDFs | ZUGFeRD/corpus | siehe `tests/data/pdf/LICENSE` |
+
+Vor einer Weitergabe des Programms sollten diese Bedingungen geprüft werden.
