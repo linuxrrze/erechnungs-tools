@@ -3,6 +3,8 @@ name = "erechnung"
 version = "0.1.0"
 edition = "2024"
 description = "E-Rechnungen (XRechnung, ZUGFeRD/Factur-X, Peppol BIS) ansehen und prüfen"
+authors = ["Marcel Ritter <marcel@linux-ng.de>"]
+repository = "https://github.com/linuxrrze/erechnungs-tools"
 
 [dependencies]
 anyhow = "1"
@@ -36,3 +38,18 @@ strip = true
 # Regelwerke parsen ist ohne Optimierung unangenehm langsam.
 [profile.dev]
 opt-level = 1
+
+[package.metadata.deb]
+section = "utils"
+depends = "$auto"
+recommends = "xdg-utils"
+extended-description = """\
+Zeigt, prüft und repariert elektronische Rechnungen als XML (UBL, CII) oder als PDF mit eingebettetem XML, im \
+Terminal oder mit "erechnung gui" im Browser. Prüft gegen die Regeln von EN 16931, XRechnung, ZUGFeRD/Factur-X \
+und Peppol BIS sowie elektronische Signaturen. Die Rechnungen bleiben auf dem eigenen Rechner."""
+assets = [
+    ["target/release/erechnung", "usr/bin/", "755"],
+    ["README.md", "usr/share/doc/erechnung/", "644"],
+    ["docs/beispiele/*.xml", "usr/share/doc/erechnung/docs/beispiele/", "644"],
+    ["docs/bilder/*.png", "usr/share/doc/erechnung/docs/bilder/", "644"],
+]

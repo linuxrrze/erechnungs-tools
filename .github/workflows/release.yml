@@ -1,0 +1,69 @@
+name: Release
+
+# Tag vX.Y.Z -> .deb für amd64 und arm64 -> GitHub-Release.
+# https://github.com/linuxrrze/deb-repos holt die Pakete dort für das APT-Repository ab.
+
+on:
+  push:
+    tags: ["v*"]
+
+env:
+  CARGO_TERM_COLOR: always
+
+permissions:
+  contents: read
+
+jobs:
+  deb:
+    strategy:
+      matrix:
+        include:
+          # Ältere Ubuntu-Version, damit das Paket auch auf älteren Systemen läuft (libc6)
+          - runner: ubuntu-22.04
+            arch: amd64
+          - runner: ubuntu-22.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Tag und Version müssen übereinstimmen
+        run: |
+          version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].version')
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME passt nicht zur Version $version in Cargo.toml"
+            exit 1
+          fi
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.arch }}
+      - run: cargo test --locked
+      - run: cargo install --locked cargo-deb
+      - run: cargo deb --locked
+      - name: Paket installieren und ausprobieren
+        run: |
+          sudo apt-get install -y ./target/debian/erechnung_*.deb
+          erechnung --version
+          erechnung pruefen docs/beispiele/rechnung.xml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deb-${{ matrix.arch }}
+          path: target/debian/*.deb
+
+  release:
+    needs: deb
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: deb-*
+          merge-multiple: true
+          path: debs
+      - name: GitHub-Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" debs/*.deb \
+            --repo "$GITHUB_REPOSITORY" --title "erechnung $GITHUB_REF_NAME" --generate-notes

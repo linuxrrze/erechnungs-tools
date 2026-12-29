@@ -19,6 +19,41 @@ bleiben auf dem eigenen Rechner.
 
 ## Installation
 
+### Debian und Ubuntu (apt)
+
+Für Debian ab 12 und Ubuntu ab 22.04 (amd64, arm64) gibt es das Paket `erechnung` im APT-Repository
+[deb-repos](https://github.com/linuxrrze/deb-repos). Schlüssel und Paketquelle einmal einrichten, dann installieren:
+
+```sh
+sudo install -d -m 0755 /etc/apt/keyrings
+sudo curl -fsSLo /etc/apt/keyrings/deb-repos.asc https://linuxrrze.github.io/deb-repos/deb-repos.asc
+sudo tee /etc/apt/sources.list.d/erechnungs-tools.sources <<EOF
+Types: deb
+URIs: mirror+https://linuxrrze.github.io/deb-repos/erechnungs-tools/mirrors.txt
+Suites: stable
+Components: main
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/deb-repos.asc
+EOF
+sudo apt update
+sudo apt install erechnung
+```
+
+Neue Versionen kommen danach mit `sudo apt update && sudo apt upgrade`.
+
+Entfernen:
+
+```sh
+sudo apt remove erechnung
+sudo rm /etc/apt/sources.list.d/erechnungs-tools.sources
+sudo rm /etc/apt/keyrings/deb-repos.asc      # nur wenn keine andere Quelle aus deb-repos den Schlüssel braucht
+```
+
+Ohne Paketquelle: das `.deb` von der [Release-Seite](https://github.com/linuxrrze/erechnungs-tools/releases) laden und
+mit `sudo apt install ./erechnung_*.deb` installieren. Neue Versionen kommen dann nicht von selbst.
+
+### Aus dem Quellcode
+
 Nötig ist ein aktuelles [Rust](https://rustup.rs). Im Verzeichnis dieses Projekts:
 
 ```sh
@@ -30,7 +65,8 @@ Programm unter `target/release/erechnung` ab.
 
 ## Schnellstart
 
-Zum Ausprobieren liegen zwei erfundene Rechnungen bei, eine gültige und eine mit Fehlern:
+Zum Ausprobieren liegen zwei erfundene Rechnungen bei, eine gültige und eine mit Fehlern. Beim apt-Paket liegen sie
+unter `/usr/share/doc/erechnung/`; dorthin vorher mit `cd` wechseln.
 
 ```sh
 erechnung gui                                              # Oberfläche öffnen und Dateien hineinziehen
@@ -213,6 +249,17 @@ python3 tools/update-rules.py && cargo test
 ```
 
 `cargo test` gleicht den Interpreter mit den Testsuiten von CEN, KoSIT und OpenPeppol ab.
+
+## Neue Version veröffentlichen
+
+Version in `Cargo.toml` erhöhen, committen und ein passendes Tag übertragen, zum Beispiel:
+
+```sh
+git tag v0.1.1 && git push origin main v0.1.1
+```
+
+GitHub Actions testet, baut die `.deb`-Pakete und legt das Release an. `deb-repos` sucht alle drei Stunden nach neuen
+Releases.
 
 ## Fremde Bestandteile
 
