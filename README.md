@@ -255,11 +255,20 @@ python3 tools/update-rules.py && cargo test
 Version in `Cargo.toml` erhöhen, committen und ein passendes Tag übertragen, zum Beispiel:
 
 ```sh
-git tag v0.1.1 && git push origin main v0.1.1
+git tag v0.1.2 && git push origin main v0.1.2
 ```
 
 GitHub Actions testet, baut die `.deb`-Pakete und legt das Release an. `deb-repos` sucht alle drei Stunden nach neuen
 Releases.
+
+## Lizenz
+
+Copyright (C) 2026 Marcel Ritter
+
+Dieses Programm ist freie Software unter der GNU General Public License, Version 3 oder (nach Wahl) jeder späteren
+Version (`GPL-3.0-or-later`), siehe [LICENSE](LICENSE). Es wird ohne jede Gewährleistung bereitgestellt.
+
+Die Lizenz gilt für den eigenen Code. Regelwerke, Schemas und Testdaten Dritter behalten ihre eigenen Bedingungen:
 
 ## Fremde Bestandteile
 

@@ -1,10 +1,11 @@
 [package]
 name = "erechnung"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "E-Rechnungen (XRechnung, ZUGFeRD/Factur-X, Peppol BIS) ansehen und prüfen"
 authors = ["Marcel Ritter <marcel@linux-ng.de>"]
 repository = "https://github.com/linuxrrze/erechnungs-tools"
+license = "GPL-3.0-or-later"
 
 [dependencies]
 anyhow = "1"
@@ -40,6 +41,7 @@ strip = true
 opt-level = 1
 
 [package.metadata.deb]
+license-file = ["LICENSE", "0"]
 section = "utils"
 depends = "$auto"
 recommends = "xdg-utils"
