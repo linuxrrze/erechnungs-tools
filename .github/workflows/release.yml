@@ -1,11 +1,14 @@
 name: Release
 
-# Tag vX.Y.Z -> .deb für amd64 und arm64 -> GitHub-Release.
-# https://github.com/linuxrrze/deb-repos holt die Pakete dort für das APT-Repository ab.
+# Push auf main  -> testen und alle Pakete bauen
+# Tag vX.Y.Z     -> dazu das GitHub-Release: .deb für amd64 und arm64, ZIP-Datei für Windows
+# https://github.com/linuxrrze/deb-repos holt die .deb-Pakete dort für das APT-Repository ab.
 
 on:
   push:
+    branches: [main]
     tags: ["v*"]
+  pull_request:
 
 env:
   CARGO_TERM_COLOR: always
@@ -18,7 +21,7 @@ jobs:
     strategy:
       matrix:
         include:
-          # Ältere Ubuntu-Version, damit das Paket auch auf älteren Systemen läuft (libc6)
+          # Ältere Ubuntu-Version, damit die Pakete auch auf älteren Systemen laufen (libc6)
           - runner: ubuntu-22.04
             arch: amd64
           - runner: ubuntu-22.04-arm
@@ -28,8 +31,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - name: Tag und Version müssen übereinstimmen
+        if: github.ref_type == 'tag'
         run: |
-          version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].version')
+          version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "erechnung") | .version')
           if [ "v$version" != "$GITHUB_REF_NAME" ]; then
             echo "::error::Tag $GITHUB_REF_NAME passt nicht zur Version $version in Cargo.toml"
             exit 1
@@ -37,37 +41,100 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: ${{ matrix.arch }}
-      - run: cargo test --locked
+      - name: Bibliotheken für das Fenster
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfontconfig1-dev pkg-config xvfb
+      - run: cargo test --locked --workspace
       - name: Lizenzhinweise der Rust-Bibliotheken erzeugen
         run: python3 tools/lizenzen.py
       - run: cargo install --locked cargo-deb
       - run: cargo deb --locked
-      - name: Paket installieren und ausprobieren
+      - run: cargo deb --locked -p erechnung-gui
+      - name: Pakete installieren und ausprobieren
         run: |
-          sudo apt-get install -y ./target/debian/erechnung_*.deb
+          sudo apt-get install -y ./target/debian/erechnung_*.deb ./target/debian/erechnung-gui_*.deb
           erechnung --version
           erechnung pruefen docs/beispiele/rechnung.xml
-          test -s /usr/share/doc/erechnung/lizenzen/RUST-BIBLIOTHEKEN.txt
-          test -s /usr/share/doc/erechnung/lizenzen/RUST-STANDARDBIBLIOTHEK.html.gz
+          erechnung-gui --version
+          for p in erechnung erechnung-gui; do
+            test -s /usr/share/doc/$p/lizenzen/RUST-BIBLIOTHEKEN.txt
+            test -s /usr/share/doc/$p/lizenzen/RUST-STANDARDBIBLIOTHEK.html.gz
+          done
+      - name: Fenster bedienen
+        run: xvfb-run -a -s "-screen 0 1400x1000x24" cargo run --locked --release -p erechnung-gui --example bilder -- bilder
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bilder-${{ matrix.arch }}
+          path: bilder
       - uses: actions/upload-artifact@v4
         with:
-          name: deb-${{ matrix.arch }}
+          name: paket-${{ matrix.arch }}
           path: target/debian/*.deb
 
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # Die Testdaten müssen Byte für Byte stimmen, sonst brechen ihre Signaturen.
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --locked --workspace
+      - run: cargo build --locked --release --workspace
+      - name: Fenster bedienen
+        run: cargo run --locked --release -p erechnung-gui --example bilder -- bilder
+        env:
+          SLINT_BACKEND: winit-software # Der Rechner hat keine Grafikkarte.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bilder-windows
+          path: bilder
+      - name: ZIP-Datei packen
+        run: |
+          python tools/lizenzen.py
+          version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "erechnung") | .version' | tr -d '\r')
+          name=erechnung-$version-windows-x64
+          mkdir -p "dist/$name/lizenzen"
+          cp target/release/erechnung.exe target/release/erechnung-gui.exe "dist/$name/"
+          cp LICENSE "dist/$name/LICENSE.txt"
+          cp lizenzen/* target/lizenzen/gui/* "dist/$name/lizenzen/"
+          sed "s/@VERSION@/$version/" gui/windows/LIESMICH.txt | sed 's/$/\r/' > "dist/$name/LIESMICH.txt"
+          cd dist && 7z a -tzip -mx=9 -bso0 "$name.zip" "$name"
+      - name: ZIP-Datei auspacken und ausprobieren
+        run: |
+          7z x -bso0 -oprobe dist/*.zip
+          cd probe/*/
+          ./erechnung.exe --version
+          ./erechnung.exe pruefen "$GITHUB_WORKSPACE/docs/beispiele/rechnung.xml"
+          ./erechnung-gui.exe --version | grep -F erechnung-gui
+          # Diese Bibliothek hat nicht jeder Rechner.
+          if grep -aqi vcruntime140 ./*.exe; then echo "::error::braucht die Visual-C++-Laufzeit"; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paket-windows
+          path: dist/*.zip
+
   release:
-    needs: deb
+    if: github.ref_type == 'tag'
+    needs: [deb, windows]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: deb-*
+          pattern: paket-*
           merge-multiple: true
-          path: debs
+          path: pakete
       - name: GitHub-Release anlegen
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" debs/*.deb \
+          gh release create "$GITHUB_REF_NAME" pakete/* \
             --repo "$GITHUB_REPOSITORY" --title "erechnung $GITHUB_REF_NAME" --generate-notes

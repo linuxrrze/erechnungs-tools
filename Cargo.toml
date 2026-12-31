@@ -1,11 +1,21 @@
-[package]
-name = "erechnung"
+[workspace]
+members = ["gui"]
+
+[workspace.package]
 version = "0.1.3"
 edition = "2024"
-description = "E-Rechnungen (XRechnung, ZUGFeRD/Factur-X, Peppol BIS) ansehen und prüfen"
 authors = ["Marcel Ritter <marcel@linux-ng.de>"]
 repository = "https://github.com/linuxrrze/erechnungs-tools"
 license = "GPL-3.0-or-later"
+
+[package]
+name = "erechnung"
+version.workspace = true
+edition.workspace = true
+description = "E-Rechnungen (XRechnung, ZUGFeRD/Factur-X, Peppol BIS) ansehen und prüfen"
+authors.workspace = true
+repository.workspace = true
+license.workspace = true
 
 [dependencies]
 anyhow = "1"

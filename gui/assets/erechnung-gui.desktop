@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=E-Rechnungen
+GenericName=Electronic invoice viewer
+GenericName[de]=E-Rechnungen ansehen und prüfen
+Comment=View, validate and repair electronic invoices
+Comment[de]=Elektronische Rechnungen ansehen, prüfen und reparieren
+Exec=erechnung-gui %F
+Icon=erechnung-gui
+Terminal=false
+Categories=Office;Finance;
+Keywords=XRechnung;ZUGFeRD;Factur-X;Peppol;Rechnung;invoice;
+StartupWMClass=erechnung-gui

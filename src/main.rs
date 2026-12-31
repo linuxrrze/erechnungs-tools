@@ -4,7 +4,7 @@ use erechnung::input::{self, Input};
 use erechnung::model;
 use erechnung::text::Style;
 use erechnung::check::{examine, parse};
-use erechnung::{check, gui, html, repair, signature, text, view};
+use erechnung::{check, files, gui, html, repair, signature, text, view};
 use std::io::{IsTerminal, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -135,7 +135,7 @@ fn run() -> Result<ExitCode> {
             let gui = gui::Gui::bind(port)?;
             writeln!(out, "Oberfläche: {}\nBeenden mit Strg+C oder im Browser über „Programm beenden“.", gui.url())?;
             out.flush()?;
-            if !kein_browser && open(gui.url().as_ref()).is_err() {
+            if !kein_browser && files::open(gui.url().as_ref()).is_err() {
                 writeln!(out, "Kein Browser gefunden; bitte die Adresse selbst öffnen.")?;
             }
             drop(out);
@@ -267,7 +267,7 @@ fn run() -> Result<ExitCode> {
             std::fs::write(&target, page).with_context(|| format!("{} nicht beschreibbar", target.display()))?;
             writeln!(out, "{} geschrieben. {}", target.display(), text::verdict(&c.report))?;
             if oeffnen {
-                open(target.canonicalize()?.as_os_str())?;
+                files::open(target.canonicalize()?.as_os_str())?;
             }
         }
         Command::Xml { datei, ausgabe } => {
@@ -319,18 +319,10 @@ fn utf8_declaration(xml: &str) -> String {
 
 /// Speichert unter dem Namen aus der Rechnung, ohne Pfadanteile und ohne Bestehendes zu überschreiben.
 fn save(dir: &Path, name: &str, data: &[u8]) -> Result<PathBuf> {
-    let base: String = text::clean(name)
-        .rsplit(['/', '\\'])
-        .next()
-        .unwrap_or("")
-        .chars()
-        .map(|c| if "<>:\"|?*\n".contains(c) { '_' } else { c })
-        .collect();
-    let base = base.trim().trim_start_matches('.');
-    let base = if base.is_empty() { "anhang" } else { base };
-    let (stem, ext) = base.rsplit_once('.').map_or((base, String::new()), |(s, e)| (s, format!(".{e}")));
+    let base = files::safe_name(name);
+    let (stem, ext) = base.rsplit_once('.').map_or((base.as_str(), String::new()), |(s, e)| (s, format!(".{e}")));
     for n in 1..1000 {
-        let file = if n == 1 { base.to_string() } else { format!("{stem}-{n}{ext}") };
+        let file = if n == 1 { base.clone() } else { format!("{stem}-{n}{ext}") };
         let p = dir.join(file);
         match std::fs::OpenOptions::new().write(true).create_new(true).open(&p) {
             Ok(mut f) => {
@@ -342,19 +334,4 @@ fn save(dir: &Path, name: &str, data: &[u8]) -> Result<PathBuf> {
         }
     }
     bail!("zu viele Dateien namens {base}")
-}
-
-/// Öffnet eine Datei oder Adresse im Browser.
-fn open(p: &std::ffi::OsStr) -> Result<()> {
-    let mut c = if cfg!(target_os = "macos") {
-        std::process::Command::new("open")
-    } else if cfg!(windows) {
-        std::process::Command::new("explorer")
-    } else {
-        std::process::Command::new("xdg-open")
-    };
-    // Ausgaben des Browsers gehören nicht ins Terminal.
-    c.stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
-    c.arg(p).spawn().context("Browser nicht gefunden")?;
-    Ok(())
 }

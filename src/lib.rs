@@ -1,5 +1,6 @@
 pub mod check;
 pub mod codes;
+pub mod files;
 pub mod gui;
 pub mod html;
 pub mod input;

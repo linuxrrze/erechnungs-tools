@@ -1,0 +1,24 @@
+E-Rechnungen @VERSION@ für Windows (64 Bit)
+
+START
+  Die ZIP-Datei ganz entpacken und erechnung-gui.exe starten. Installiert
+  wird nichts.
+
+  Das Programm ist nicht signiert, deshalb warnt Windows möglicherweise vor
+  einem unbekannten Herausgeber. Nur fortfahren, wenn die Datei von der unten
+  genannten Projektseite stammt: "Weitere Informationen", "Trotzdem ausführen".
+
+INHALT
+  erechnung-gui.exe   Fenster zum Ansehen, Prüfen und Reparieren
+  erechnung.exe       dasselbe für die Eingabeaufforderung
+                      (erechnung.exe --help)
+  lizenzen            Hinweise zu fremden Bestandteilen
+
+ENTFERNEN
+  Den Ordner löschen. Das Programm speichert keine Einstellungen.
+
+HILFE, QUELLTEXT UND NEUE VERSIONEN
+  https://github.com/linuxrrze/erechnungs-tools
+
+Freie Software unter der GNU General Public License (LICENSE.txt), ohne jede
+Gewährleistung.

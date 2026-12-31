@@ -1,0 +1,94 @@
+// Farben und kleine Bausteine
+
+import { Palette } from "std-widgets.slint";
+
+export global Theme {
+    out property <bool> dark: Palette.color-scheme == ColorScheme.dark;
+    out property <color> desk: dark ? #14161b : #eceff1;
+    out property <color> paper: dark ? #1c1f26 : #ffffff;
+    out property <color> line: dark ? #353b46 : #d5dade;
+    out property <color> text: dark ? #e9ebf1 : #1d2329;
+    out property <color> dim: dark ? #a3acba : #5b6670;
+    out property <color> accent: dark ? #7fb2e6 : #23598c;
+    out property <color> selected: dark ? #7fb2e62e : #dfe8f1;
+    out property <color> hover: dark ? #ffffff12 : #0b1a330d;
+
+    // Stufen: 0 bestanden, 1 Hinweis, 2 offen/nicht geprüft, 3 Warnung, 4 Fehler
+    pure public function color(level: int) -> color {
+        level == 0 ? (dark ? #4fd08d : #17683a) : level == 1 ? accent : level == 2 ? dim : level == 3 ? (dark ? #f1b950 : #8a5a00) : (dark ? #ff8a81 : #a8231a)
+    }
+    pure public function icon(level: int) -> image {
+        level == 0 ? @image-url("icons/ok.svg") : level == 1 ? @image-url("icons/info.svg") : level == 2 ? @image-url("icons/unknown.svg") : level == 3 ? @image-url("icons/warn.svg") : @image-url("icons/fail.svg")
+    }
+}
+
+export component Icon inherits Image {
+    in property <length> size: 18px;
+    in property <color> tint: Theme.text;
+    width: size;
+    height: size;
+    colorize: tint;
+    image-fit: contain;
+}
+
+export component Label inherits Text {
+    color: Theme.text;
+    font-size: 14px;
+    wrap: word-wrap;
+}
+
+export component Dim inherits Label {
+    color: Theme.dim;
+    font-size: 13px;
+}
+
+export component Heading inherits Label {
+    font-size: 16px;
+    font-weight: 600;
+    accessible-role: text;
+}
+
+// Text, der sich markieren und kopieren lässt
+export component Value inherits TextInput {
+    read-only: true;
+    single-line: false;
+    wrap: word-wrap;
+    color: Theme.text;
+    font-size: 14px;
+    selection-background-color: Theme.accent;
+    selection-foreground-color: Theme.paper;
+}
+
+export component Card inherits Rectangle {
+    background: Theme.paper;
+    border-width: 1px;
+    border-color: Theme.line;
+    border-radius: 6px;
+}
+
+export component Rule inherits Rectangle {
+    height: 1px;
+    background: Theme.line;
+}
+
+// Fläche, die auf Klick, Leertaste und Eingabetaste reagiert
+export component Press inherits FocusScope {
+    in property <string> label;
+    out property <bool> hovered: touch.has-hover;
+    callback activated();
+    focus-on-click: false;
+    accessible-role: button;
+    accessible-label: root.label;
+    accessible-action-default => { root.activated(); }
+    key-pressed(event) => {
+        if (event.text == " " || event.text == Key.Return) {
+            root.activated();
+            return accept;
+        }
+        return reject;
+    }
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.activated(); }
+    }
+}

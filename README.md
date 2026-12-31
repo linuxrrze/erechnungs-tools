@@ -1,7 +1,7 @@
 # erechnung
 
-Zeigt, prüft und repariert E-Rechnungen, im Browser oder im Terminal. Ein einzelnes Programm, ohne Java. Die Rechnungen
-bleiben auf dem eigenen Rechner.
+Zeigt, prüft und repariert E-Rechnungen unter Linux und Windows: in einem eigenen Fenster, im Browser oder im Terminal.
+Ohne Java, und die Rechnungen bleiben auf dem eigenen Rechner.
 
 | Format | Ansehen | Prüfen |
 |---|---|---|
@@ -11,17 +11,33 @@ bleiben auf dem eigenen Rechner.
 | andere Rechnungen nach EN 16931 | ja | Schema, EN 16931 |
 | ZUGFeRD 1.0 | ja | Schema, Regeln, Rechenprobe |
 
-![Oberfläche mit geöffneter Rechnung](docs/bilder/rechnung.png)
+![Fenster mit geöffneter Rechnung](docs/bilder/fenster.png)
 
-**Inhalt:** [Installation](#installation) · [Schnellstart](#schnellstart) · [Oberfläche](#anleitung-oberfläche-im-browser) ·
+**Inhalt:** [Installation](#installation) · [Schnellstart](#schnellstart) · [Fenster](#anleitung-fenster) · [Browser](#anleitung-oberfläche-im-browser) ·
 [Terminal](#anleitung-terminal) · [Häufige Fragen](#häufige-fragen) · [Wie geprüft wird](#wie-geprüft-wird) ·
 [Signaturen](#signaturen) · [Reparatur](#reparatur)
 
 ## Installation
 
+Es gibt zwei Programme mit derselben Prüfung. Sie lassen sich einzeln oder zusammen installieren:
+
+| Programm | Bedienung |
+|---|---|
+| `erechnung-gui` | eigenes Fenster |
+| `erechnung` | Terminal, dazu mit `erechnung gui` eine Oberfläche im Browser |
+
+### Windows
+
+Für Windows 10 und 11 (64 Bit). Von der [Release-Seite](https://github.com/linuxrrze/erechnungs-tools/releases)
+`erechnung-…-windows-x64.zip` laden, ganz entpacken und `erechnung-gui.exe` starten. Installiert wird nichts;
+`erechnung.exe` für die Eingabeaufforderung liegt bei.
+
+Das Programm ist nicht signiert, deshalb warnt Windows möglicherweise vor einem unbekannten Herausgeber. Stammt die Datei
+von der Release-Seite, geht es über „Weitere Informationen“ und „Trotzdem ausführen“ weiter.
+
 ### Debian und Ubuntu (apt)
 
-Für Debian ab 12 und Ubuntu ab 22.04 (amd64, arm64) gibt es das Paket `erechnung` im APT-Repository
+Für Debian ab 12 und Ubuntu ab 22.04 (amd64, arm64) gibt es die Pakete `erechnung` und `erechnung-gui` im APT-Repository
 [deb-repos](https://github.com/linuxrrze/deb-repos). Schlüssel und Paketquelle einmal einrichten, dann installieren:
 
 ```sh
@@ -36,7 +52,7 @@ Architectures: $(dpkg --print-architecture)
 Signed-By: /etc/apt/keyrings/deb-repos.asc
 EOF
 sudo apt update
-sudo apt install erechnung
+sudo apt install erechnung-gui erechnung
 ```
 
 Neue Versionen kommen danach mit `sudo apt update && sudo apt upgrade`.
@@ -44,7 +60,7 @@ Neue Versionen kommen danach mit `sudo apt update && sudo apt upgrade`.
 Entfernen:
 
 ```sh
-sudo apt remove erechnung
+sudo apt remove erechnung erechnung-gui
 sudo rm /etc/apt/sources.list.d/erechnungs-tools.sources
 sudo rm /etc/apt/keyrings/deb-repos.asc      # nur wenn keine andere Quelle aus deb-repos den Schlüssel braucht
 ```
@@ -63,7 +79,12 @@ cargo install --path .
 Danach steht der Befehl `erechnung` zur Verfügung. Ohne Installation geht es auch: `cargo build --release` legt das
 Programm unter `target/release/erechnung` ab.
 
+Das Fensterprogramm ist ein eigenes Paket im selben Verzeichnis: `cargo install --path gui`. Unter Linux braucht der Bau
+`libfontconfig1-dev` und `pkg-config`, unter Windows die C++-Build-Tools von Microsoft.
+
 ## Schnellstart
+
+Mit Fenster: `erechnung-gui` starten und Rechnungen öffnen. Im Terminal:
 
 Zum Ausprobieren liegen zwei erfundene Rechnungen bei, eine gültige und eine mit Fehlern. Beim apt-Paket liegen sie
 unter `/usr/share/doc/erechnung/`; dorthin vorher mit `cd` wechseln.
@@ -73,7 +94,23 @@ erechnung gui                                              # Oberfläche öffnen
 erechnung pruefen docs/beispiele/rechnung-fehlerhaft.xml   # oder direkt im Terminal prüfen
 ```
 
+## Anleitung: Fenster
+
+`erechnung-gui` über das Startmenü („E-Rechnungen“), im Terminal oder unter Windows per Doppelklick starten.
+
+1. **Öffnen:** „Öffnen …“ oder Strg+O, auch mehrere Dateien auf einmal. Unter Windows und X11 lassen sich Dateien auch in
+   das Fenster ziehen, unter Wayland nicht. `erechnung-gui rechnung.pdf` öffnet eine Datei direkt.
+2. **Rechnung:** Inhalt des XML; Texte lassen sich markieren und kopieren, Anhänge speichern.
+3. **Meldungen:** Fehler, Warnungen und Hinweise mit Fundstelle. Hier lässt sich auch eine eigene Signaturdatei mitprüfen.
+4. **Alle Prüfungen:** jede einzelne Regel mit Ergebnis, nach Status und Text filterbar.
+5. **Reparatur:** behebt formale Fehler in einer Kopie, wie unten für den Browser beschrieben. Eine geöffnete Rechnung wird
+   nie überschrieben.
+
+**Drucken:** „Als HTML speichern …“, dann „Im Browser öffnen“ und von dort drucken. Strg+W schließt die gezeigte Rechnung.
+
 ## Anleitung: Oberfläche im Browser
+
+![Oberfläche im Browser](docs/bilder/rechnung.png)
 
 ### 1. Starten und Rechnungen öffnen
 
@@ -86,7 +123,7 @@ die Liste mit Verkäufer, Betrag und Prüfergebnis, rechts die ausgewählte Rech
 
 ### 2. Rechnung ansehen
 
-Der Reiter „Rechnung“ zeigt den Inhalt des XML lesbar an, wie im Bild ganz oben. Anhänge stehen am Ende. „Drucken“ und
+Der Reiter „Rechnung“ zeigt den Inhalt des XML lesbar an, wie im Bild oben. Anhänge stehen am Ende. „Drucken“ und
 „Als HTML speichern“ geben die Ansicht weiter; die HTML-Datei enthält auch das Prüfergebnis.
 
 ### 3. Prüfergebnis lesen
@@ -253,7 +290,7 @@ python3 tools/update-rules.py && cargo test
 ## Paket selbst bauen
 
 ```sh
-python3 tools/lizenzen.py && cargo deb
+python3 tools/lizenzen.py && cargo deb && cargo deb -p erechnung-gui
 ```
 
 `tools/lizenzen.py` stellt die Lizenzhinweise aller Rust-Bibliotheken im Programm zusammen, passend zu `Cargo.lock`. Das
@@ -269,7 +306,8 @@ git push origin main
 git tag v0.1.4 && git push origin v0.1.4
 ```
 
-GitHub Actions testet, baut die `.deb`-Pakete und legt das Release an. `deb-repos` sucht alle drei Stunden nach neuen
+GitHub Actions testet, baut die `.deb`-Pakete und die ZIP-Datei für Windows und legt das Release an. Dieselben Schritte ohne
+Release laufen bei jedem Push auf `main`; das Tag erst setzen, wenn sie dort durchgelaufen sind. `deb-repos` sucht alle drei Stunden nach neuen
 Releases.
 
 ## Lizenz
@@ -278,6 +316,9 @@ Copyright (C) 2026 Marcel Ritter
 
 Dieses Programm ist freie Software unter der GNU General Public License, Version 3 oder (nach Wahl) jeder späteren
 Version (`GPL-3.0-or-later`), siehe [LICENSE](LICENSE). Es wird ohne jede Gewährleistung bereitgestellt.
+
+`erechnung-gui` nutzt [Slint](https://slint.dev) unter der GPL-3.0; das fertige Fensterprogramm steht deshalb insgesamt unter
+der GPL Version 3, nicht unter einer späteren.
 
 Die Lizenz gilt für den eigenen Code. Regelwerke, Schemas und Testdaten Dritter behalten ihre eigenen Bedingungen.
 Lizenztexte und Urheberhinweise stehen in [lizenzen/HINWEISE.md](lizenzen/HINWEISE.md).
