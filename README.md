@@ -303,7 +303,7 @@ Version in `Cargo.toml` erhöhen, committen, `main` übertragen und erst danach 
 
 ```sh
 git push origin main
-git tag v0.1.4 && git push origin v0.1.4
+git tag v0.1.5 && git push origin v0.1.5
 ```
 
 GitHub Actions testet, baut die `.deb`-Pakete und die ZIP-Datei für Windows und legt das Release an. Dieselben Schritte ohne
