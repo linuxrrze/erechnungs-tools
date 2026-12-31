@@ -4,6 +4,11 @@
 Schemas Dritter, die ihre eigenen Bedingungen behalten. Ihr Quelltext liegt in
 <https://github.com/linuxrrze/erechnungs-tools> unter `rules/`, die Versionen nennt `rules/VERSIONS.txt`.
 
+## Rust-Bibliotheken
+
+Die Hinweise der eingebundenen Bibliotheken liegen dem Paket im selben Verzeichnis bei: `RUST-BIBLIOTHEKEN.txt` und
+`RUST-STANDARDBIBLIOTHEK.html.gz`. Im Quelltext erzeugt sie `python3 tools/lizenzen.py` unter `target/lizenzen/`.
+
 ## Apache License 2.0 ([Text](Apache-2.0.txt))
 
 - **XRechnung-Schematron und Prüfszenarien:** Koordinierungsstelle für IT-Standards (KoSIT),

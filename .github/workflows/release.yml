@@ -38,6 +38,8 @@ jobs:
         with:
           key: ${{ matrix.arch }}
       - run: cargo test --locked
+      - name: Lizenzhinweise der Rust-Bibliotheken erzeugen
+        run: python3 tools/lizenzen.py
       - run: cargo install --locked cargo-deb
       - run: cargo deb --locked
       - name: Paket installieren und ausprobieren
@@ -45,6 +47,8 @@ jobs:
           sudo apt-get install -y ./target/debian/erechnung_*.deb
           erechnung --version
           erechnung pruefen docs/beispiele/rechnung.xml
+          test -s /usr/share/doc/erechnung/lizenzen/RUST-BIBLIOTHEKEN.txt
+          test -s /usr/share/doc/erechnung/lizenzen/RUST-STANDARDBIBLIOTHEK.html.gz
       - uses: actions/upload-artifact@v4
         with:
           name: deb-${{ matrix.arch }}

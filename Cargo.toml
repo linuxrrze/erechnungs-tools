@@ -1,6 +1,6 @@
 [package]
 name = "erechnung"
-version = "0.1.2"
+version = "0.1.3"
 edition = "2024"
 description = "E-Rechnungen (XRechnung, ZUGFeRD/Factur-X, Peppol BIS) ansehen und prüfen"
 authors = ["Marcel Ritter <marcel@linux-ng.de>"]
@@ -53,6 +53,9 @@ assets = [
     ["target/release/erechnung", "usr/bin/", "755"],
     ["README.md", "usr/share/doc/erechnung/", "644"],
     ["lizenzen/*", "usr/share/doc/erechnung/lizenzen/", "644"],
+    # erzeugt durch tools/lizenzen.py
+    ["target/lizenzen/RUST-BIBLIOTHEKEN.txt", "usr/share/doc/erechnung/lizenzen/", "644"],
+    ["target/lizenzen/RUST-STANDARDBIBLIOTHEK.html.gz", "usr/share/doc/erechnung/lizenzen/", "644"],
     ["docs/beispiele/*.xml", "usr/share/doc/erechnung/docs/beispiele/", "644"],
     ["docs/bilder/*.png", "usr/share/doc/erechnung/docs/bilder/", "644"],
 ]

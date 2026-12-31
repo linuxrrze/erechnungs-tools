@@ -250,13 +250,23 @@ python3 tools/update-rules.py && cargo test
 
 `cargo test` gleicht den Interpreter mit den Testsuiten von CEN, KoSIT und OpenPeppol ab.
 
+## Paket selbst bauen
+
+```sh
+python3 tools/lizenzen.py && cargo deb
+```
+
+`tools/lizenzen.py` stellt die Lizenzhinweise aller Rust-Bibliotheken im Programm zusammen, passend zu `Cargo.lock`. Das
+Skript bricht ab, wenn ein Lizenztext fehlt oder eine noch nicht geprüfte Lizenz hinzukommt. Nach dem Ändern von
+Abhängigkeiten sollte es deshalb vor dem Tag einmal laufen.
+
 ## Neue Version veröffentlichen
 
 Version in `Cargo.toml` erhöhen, committen, `main` übertragen und erst danach ein passendes Tag, zum Beispiel:
 
 ```sh
 git push origin main
-git tag v0.1.3 && git push origin v0.1.3
+git tag v0.1.4 && git push origin v0.1.4
 ```
 
 GitHub Actions testet, baut die `.deb`-Pakete und legt das Release an. `deb-repos` sucht alle drei Stunden nach neuen
@@ -283,6 +293,7 @@ Lizenztexte und Urheberhinweise stehen in [lizenzen/HINWEISE.md](lizenzen/HINWEI
 | ZUGFeRD-1.0-Regeln und -Schema | FeRD, über ZUGFeRD/mustangproject | FeRD-Nutzungsrechte im Kopf der Regeldatei; Apache 2.0 laut [FeRD][ferd] |
 | UBL-2.1-Schemas | OASIS | OASIS IPR Policy |
 | CII-Schemas | UN/CEFACT | siehe Dateikopf |
+| Rust-Bibliotheken | crates.io, siehe `Cargo.lock` | je Bibliothek, erzeugt durch `tools/lizenzen.py` |
 | Signierte UBL-Beispiele | OASIS, UBL 2.1 | OASIS IPR Policy |
 | Beispiel-PDFs | ZUGFeRD/corpus | siehe `tests/data/pdf/LICENSE` |
 
