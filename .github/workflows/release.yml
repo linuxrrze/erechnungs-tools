@@ -2,7 +2,8 @@ name: Release
 
 # Push auf main  -> testen und alle Pakete bauen
 # Tag vX.Y.Z     -> dazu das GitHub-Release: .deb für amd64 und arm64, ZIP-Datei für Windows
-# https://github.com/linuxrrze/deb-repos holt die .deb-Pakete dort für das APT-Repository ab.
+# https://github.com/linuxrrze/deb-repos holt die .deb-Pakete dort für das APT-Repository ab;
+# der letzte Schritt stößt das an.
 
 on:
   push:
@@ -138,3 +139,11 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" pakete/* \
             --repo "$GITHUB_REPOSITORY" --title "erechnung $GITHUB_REF_NAME" --generate-notes
+      # Kein Fehler, wenn das nicht klappt: deb-repos sucht auch selbst alle 3 Stunden nach neuen Releases
+      - name: APT-Repository aktualisieren
+        env:
+          # Nur für deb-repos, mit "Actions: read and write"
+          GH_TOKEN: ${{ secrets.DEB_REPOS_TOKEN }}
+        run: |
+          gh workflow run update.yml --repo linuxrrze/deb-repos --ref main ||
+            echo "::warning::deb-repos wurde nicht gestartet (DEB_REPOS_TOKEN fehlt oder ist abgelaufen?), es findet das Release innerhalb von etwa 3 Stunden selbst"

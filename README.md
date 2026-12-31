@@ -307,8 +307,12 @@ git tag v0.1.5 && git push origin v0.1.5
 ```
 
 GitHub Actions testet, baut die `.deb`-Pakete und die ZIP-Datei für Windows und legt das Release an. Dieselben Schritte ohne
-Release laufen bei jedem Push auf `main`; das Tag erst setzen, wenn sie dort durchgelaufen sind. `deb-repos` sucht alle drei Stunden nach neuen
-Releases.
+Release laufen bei jedem Push auf `main`; das Tag erst setzen, wenn sie dort durchgelaufen sind.
+
+Nach dem Release startet der Workflow den von `deb-repos`, das neue Paket ist dann nach wenigen Minuten im APT-Repository.
+Dafür braucht er das Secret `DEB_REPOS_TOKEN`: ein Fine-grained Token für `linuxrrze/deb-repos`, nur mit der Berechtigung
+*Actions: read and write*. Fehlt es oder ist es abgelaufen, gibt es nur eine Warnung; `deb-repos` sucht auch selbst alle drei
+Stunden nach neuen Releases.
 
 ## Lizenz
 
