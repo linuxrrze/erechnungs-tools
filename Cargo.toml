@@ -1,6 +1,6 @@
 [package]
 name = "erechnung"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 description = "E-Rechnungen (XRechnung, ZUGFeRD/Factur-X, Peppol BIS) ansehen und prüfen"
 authors = ["Marcel Ritter <marcel@linux-ng.de>"]
@@ -52,6 +52,7 @@ und Peppol BIS sowie elektronische Signaturen. Die Rechnungen bleiben auf dem ei
 assets = [
     ["target/release/erechnung", "usr/bin/", "755"],
     ["README.md", "usr/share/doc/erechnung/", "644"],
+    ["lizenzen/*", "usr/share/doc/erechnung/lizenzen/", "644"],
     ["docs/beispiele/*.xml", "usr/share/doc/erechnung/docs/beispiele/", "644"],
     ["docs/bilder/*.png", "usr/share/doc/erechnung/docs/bilder/", "644"],
 ]

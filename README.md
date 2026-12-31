@@ -252,10 +252,11 @@ python3 tools/update-rules.py && cargo test
 
 ## Neue Version veröffentlichen
 
-Version in `Cargo.toml` erhöhen, committen und ein passendes Tag übertragen, zum Beispiel:
+Version in `Cargo.toml` erhöhen, committen, `main` übertragen und erst danach ein passendes Tag, zum Beispiel:
 
 ```sh
-git tag v0.1.2 && git push origin main v0.1.2
+git push origin main
+git tag v0.1.3 && git push origin v0.1.3
 ```
 
 GitHub Actions testet, baut die `.deb`-Pakete und legt das Release an. `deb-repos` sucht alle drei Stunden nach neuen
@@ -268,7 +269,8 @@ Copyright (C) 2026 Marcel Ritter
 Dieses Programm ist freie Software unter der GNU General Public License, Version 3 oder (nach Wahl) jeder späteren
 Version (`GPL-3.0-or-later`), siehe [LICENSE](LICENSE). Es wird ohne jede Gewährleistung bereitgestellt.
 
-Die Lizenz gilt für den eigenen Code. Regelwerke, Schemas und Testdaten Dritter behalten ihre eigenen Bedingungen:
+Die Lizenz gilt für den eigenen Code. Regelwerke, Schemas und Testdaten Dritter behalten ihre eigenen Bedingungen.
+Lizenztexte und Urheberhinweise stehen in [lizenzen/HINWEISE.md](lizenzen/HINWEISE.md).
 
 ## Fremde Bestandteile
 
@@ -276,12 +278,21 @@ Die Lizenz gilt für den eigenen Code. Regelwerke, Schemas und Testdaten Dritter
 |---|---|---|
 | EN-16931-Regeln, Tests | ConnectingEurope/eInvoicing-EN16931 | EUPL 1.2 |
 | XRechnung-Regeln, Szenarien, Tests | KoSIT (itplr-kosit) | Apache 2.0 |
-| Peppol-Regeln, Tests | OpenPEPPOL/peppol-bis-invoice-3 | keine Lizenzdatei im Repository |
-| Factur-X-Regeln und -Schemas | FNFE-MPE/FeRD, über akretion/factur-x | siehe dort |
-| ZUGFeRD-1.0-Regeln und -Schema | FeRD, über ZUGFeRD/mustangproject | FeRD-Nutzungsrechte, siehe Dateikopf |
+| Peppol-Regeln, Tests | OpenPEPPOL/peppol-bis-invoice-3 | keine Lizenz angegeben, Weitergabe ungeklärt (siehe unten) |
+| Factur-X-Regeln und -Schemas | FNFE-MPE/FeRD, über akretion/factur-x | Apache 2.0 laut [FeRD][ferd] |
+| ZUGFeRD-1.0-Regeln und -Schema | FeRD, über ZUGFeRD/mustangproject | FeRD-Nutzungsrechte im Kopf der Regeldatei; Apache 2.0 laut [FeRD][ferd] |
 | UBL-2.1-Schemas | OASIS | OASIS IPR Policy |
 | CII-Schemas | UN/CEFACT | siehe Dateikopf |
 | Signierte UBL-Beispiele | OASIS, UBL 2.1 | OASIS IPR Policy |
 | Beispiel-PDFs | ZUGFeRD/corpus | siehe `tests/data/pdf/LICENSE` |
 
-Vor einer Weitergabe des Programms sollten diese Bedingungen geprüft werden.
+[ferd]: https://www.ferd-net.de/en/ueber-uns/ressourcen-1/veroeffentlichungen/disclaimer-and-rights-of-use-zugferd
+
+**Peppol:** Das Repository von OpenPeppol nennt keine Lizenz. Die Dokumentation zu BIS Billing 3.0 untersagt, das
+Dokument ohne Zustimmung von OpenPeppol AISBL zu ändern oder weiterzugeben; ob das auch für die Regeldateien gilt,
+steht dort nicht. Wer das Programm mit diesen Regeln weitergibt, sollte das berücksichtigen.
+
+**EN 16931:** Das Programm setzt das semantische Datenmodell der EN 16931-1 und die beiden verpflichtenden Syntaxen um.
+Die Wiedergabe erfolgt mit Genehmigung von CEN und den nationalen Normungsorganisationen als Rechteinhabern. Sie
+haften nicht für Inhalt und Umsetzung und geben keine Gewährleistung. Im Zweifel gilt der offizielle Normtext, den
+die nationalen Normungsorganisationen bereitstellen.
